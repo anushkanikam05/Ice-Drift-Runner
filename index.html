@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Ice Drift Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ SCREENS ═══════════════════ -->
+
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg">
+      <canvas id="bg-canvas"></canvas>
+    </div>
+    <div class="menu-content">
+      <div class="logo-wrap">
+        <div class="logo-ice">❄</div>
+        <h1 class="logo-title">ICE DRIFT<br><span>RUNNER</span></h1>
+        <p class="logo-sub">Master the momentum. Conquer the cold.</p>
+      </div>
+      <div class="menu-controls-preview">
+        <div class="ctrl-item"><span>←/A</span> Steer Left</div>
+        <div class="ctrl-sep">·</div>
+        <div class="ctrl-item">Steer Right <span>→/D</span></div>
+        <div class="ctrl-mobile">📱 Swipe left / right on mobile</div>
+      </div>
+      <button id="btn-start" class="btn-glow">SLIDE INTO THE ICE</button>
+      <div class="menu-legend">
+        <div class="legend-item"><span class="dot fast"></span> Fast Ice</div>
+        <div class="legend-item"><span class="dot normal"></span> Normal Ice</div>
+        <div class="legend-item"><span class="dot snow"></span> Snow</div>
+        <div class="legend-item"><span class="dot spike"></span> Spike</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-game" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud">
+      <div id="hud-score">
+        <div class="hud-label">SCORE</div>
+        <div id="score-val">0</div>
+      </div>
+      <div id="hud-speed">
+        <div class="hud-label">SPEED</div>
+        <div id="speed-bar-wrap"><div id="speed-bar"></div></div>
+      </div>
+      <div id="hud-powerups">
+        <div class="pu-slot" id="pu-boost" title="Speed Boost"><div class="pu-icon">⚡</div><div class="pu-bar"><div class="pu-fill" id="pu-boost-fill"></div></div></div>
+        <div class="pu-slot" id="pu-brake" title="Ice Brake"><div class="pu-icon">🧊</div><div class="pu-bar"><div class="pu-fill" id="pu-brake-fill"></div></div></div>
+        <div class="pu-slot" id="pu-flip"  title="Drift Flip"><div class="pu-icon">↩</div><div class="pu-bar"><div class="pu-fill" id="pu-flip-fill"></div></div></div>
+        <div class="pu-slot" id="pu-slow"  title="Slow Motion"><div class="pu-icon">⏳</div><div class="pu-bar"><div class="pu-fill" id="pu-slow-fill"></div></div></div>
+      </div>
+    </div>
+    <div id="notice"></div>
+  </div>
+
+  <div id="screen-over" class="screen">
+    <div class="over-content">
+      <div class="over-shatter">💀</div>
+      <h2 class="over-title">ICE SHATTERED</h2>
+      <div class="over-scores">
+        <div class="over-stat"><span class="os-label">SCORE</span><span id="final-score" class="os-val">0</span></div>
+        <div class="over-stat"><span class="os-label">BEST</span><span id="best-score" class="os-val">0</span></div>
+        <div class="over-stat"><span class="os-label">DISTANCE</span><span id="final-dist" class="os-val">0m</span></div>
+      </div>
+      <button id="btn-restart" class="btn-glow">TRY AGAIN</button>
+      <button id="btn-menu" class="btn-ghost">MENU</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
